@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Board — Frontend</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container header-row">
+      <div>
+        <h1>Internship Board</h1>
+        <p id="sessionStatus">Guest mode</p>
+      </div>
+      <button id="authToggleBtn" type="button" class="btn-secondary">Login</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="authPanel" class="panel hidden" aria-label="Authentication">
+      <h2>Demo Login</h2>
+      <form id="authForm" class="inline-form">
+        <input id="emailInput" type="email" placeholder="you@example.com" required />
+        <button type="submit" class="btn-primary">Continue</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-label="Filters">
+      <div class="filter-grid">
+        <label class="sr-only" for="searchInput">Search internships</label>
+        <input id="searchInput" type="search" placeholder="Search role or company..." />
+
+        <label class="sr-only" for="locationSelect">Filter by location</label>
+        <select id="locationSelect">
+          <option value="">All locations</option>
+          <option value="Remote">Remote</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Bengaluru">Bengaluru</option>
+        </select>
+
+        <button id="addDemoBtn" type="button" class="btn-primary">+ Add Listing</button>
+      </div>
+    </section>
+
+    <section id="addPanel" class="panel hidden" aria-label="Add internship">
+      <h2>New Internship</h2>
+      <form id="addForm" class="form-grid">
+        <input id="titleInput" type="text" placeholder="Role title" required />
+        <input id="companyInput" type="text" placeholder="Company name" required />
+        <select id="locationInput">
+          <option value="Remote">Remote</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Bengaluru">Bengaluru</option>
+        </select>
+        <input id="stipendInput" type="text" placeholder="Stipend (e.g. ₹15,000/mo)" />
+        <button type="submit" class="btn-primary">Save</button>
+      </form>
+    </section>
+
+    <section id="cardsGrid" class="grid" aria-live="polite"></section>
+
+    <nav class="pager" aria-label="Pagination">
+      <button id="prevPage" type="button" class="btn-primary">Prev</button>
+      <span id="pageLabel">Page 1 of 1</span>
+      <button id="nextPage" type="button" class="btn-primary">Next</button>
+    </nav>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
